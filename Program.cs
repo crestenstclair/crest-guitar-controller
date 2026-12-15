@@ -24,7 +24,8 @@ if (args.Contains("--test")) { gate.SelfTest(); return; }
 if (args.Length == 2 && args[0] == "--detect") { HandTracker.CheckFiles(args[1]); return; }
 if (args.Contains("--overlay-test")) { Overlay.SelfTest(); return; }
 var shamanOnly = !testHost && args.Contains("--shaman");
-var address = testHost ? "127.0.0.1:49765" : shamanOnly ? "127.0.0.1:49767" : "127.0.0.1:49764";
+var dynamicPort = testHost && args.Contains("--dynamic-port");
+var address = dynamicPort ? "127.0.0.1:0" : testHost ? "127.0.0.1:49765" : shamanOnly ? "127.0.0.1:49767" : "127.0.0.1:49764";
 var url = "http://" + address;
 var landing = shamanOnly ? url + "/shaman.html" : url;
 var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions
@@ -89,6 +90,12 @@ catch (IOException) when (!testHost && !args.Contains("--no-browser"))
     if (await client.GetStringAsync(url + "/identity") != "CrestGuitarController") throw;
     Process.Start(new ProcessStartInfo(landing) { UseShellExecute = true });
     return;
+}
+if (dynamicPort)
+{
+    // Use the actual bound port for the same strict Host and Origin checks.
+    url = app.Urls.Single();
+    address = new Uri(url).Authority;
 }
 if (!testHost && !shamanOnly) { gate.RestorePreview(); Overlay.Start(gate); _=TrainBridge.Train.Run(gate,app.Lifetime.ApplicationStopping); _=TrainBridge.Spire.Run(gate,app.Lifetime.ApplicationStopping); }
 Console.WriteLine($"Crest Guitar Controller  |  {url}\nKeep this window open. Hold F8 to disarm. Ctrl+C to quit.");

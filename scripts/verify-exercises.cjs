@@ -1,15 +1,9 @@
 // Browser smoke test for the selectable exercises. No microphone, game or live output.
 const {chromium}=require('playwright-core');
-const {spawn}=require('node:child_process');
+const withTestHost=require('./test-host.cjs');
 const assert=require('node:assert/strict');
 const {join}=require('node:path');
-const base='http://127.0.0.1:49765';
-const host=spawn('dotnet',[join(__dirname,'../out/CrestGuitarController.dll'),'--test-host'],{stdio:['ignore','pipe','inherit']});
-(async()=>{
-  await new Promise((resolve,reject)=>{
-    host.stdout.on('data',d=>{if(String(d).includes(base))resolve()});
-    host.on('exit',()=>reject(Error('Test host exited')));
-  });
+withTestHost(async base=>{
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
   const page=await browser.newPage({viewport:{width:1400,height:980}});
   const errors=[],inputs=[],overlays=[];
@@ -197,4 +191,4 @@ const host=spawn('dotnet',[join(__dirname,'../out/CrestGuitarController.dll'),'-
     console.error(await $('#notice').textContent(),await $('#timing').textContent(),await $('#trace').textContent());
     throw e;
   }finally{await browser.close()}
-})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>host.kill());
+}).catch(e=>{console.error(e);process.exitCode=1});

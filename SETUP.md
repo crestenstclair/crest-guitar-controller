@@ -27,7 +27,7 @@ Set-Location crest-guitar-controller
 
 From the source root, use **one** of these paths. No installed games or drivers are needed.
 
-- With Node 22 or 24 available, run `.\scripts\verify.ps1`. Expect a successful publish, host and offscreen overlay checks, and zero failed tests. The mock host needs port 49765. If it is occupied, identify the conflict and leave the existing process alone.
+- With Node 22 or 24 available, run `.\scripts\verify.ps1`. Expect a successful publish, host and offscreen overlay checks, and zero failed tests. The mock host automatically uses a free loopback port.
 - Without Node, run the three commands below, checking that each succeeds. Report the JavaScript and HTTP tests as skipped.
 
 ```powershell

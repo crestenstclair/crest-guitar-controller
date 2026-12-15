@@ -2,20 +2,12 @@ import {hudPayload} from '../web/session.mjs';
 import {defaults} from '../web/music.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {spawn} from 'node:child_process';
-import {once} from 'node:events';
-import {resolve} from 'node:path';
+import withTestHost from '../scripts/test-host.cjs';
 import {setTimeout as wait} from 'node:timers/promises';
-test('loopback host serves modules, validates request credentials and blocks WoW',async t=>{
- const host=spawn('dotnet',[resolve(process.env.CREST_DLL||'out/CrestGuitarController.dll'),'--no-browser','--test-host'],{stdio:['ignore','pipe','inherit']});
- t.after(async()=>{if(host.exitCode===null){const ended=once(host,'exit');host.kill();await ended;}});
- const url='http://127.0.0.1:49765';
- let log='';host.stdout.on('data',d=>{log+=d;});
- for(let i=0;i<100&&!log.includes(url);i++)await wait(60);
- assert.ok(log.includes(url),'host did not start');
+test('loopback host serves modules, validates request credentials and blocks WoW',()=>withTestHost(async url=>{
  const req=(route,options={})=>fetch(url+route,options);
  assert.match(await (await req('/')).text(),/Crest Guitar Controller/);
- for(const m of ['app','worker','input','demo','clock','engine','music','session']){
+ for(const m of ['app','worker','input','demo','clock','engine','music','session','piano','piano-demo']){
    const r=await req('/'+m+'.mjs');assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/javascript/);
  }
  const state=await (await req('/state')).json();
@@ -90,4 +82,4 @@ test('loopback host serves modules, validates request credentials and blocks WoW
    assert.equal((await tap('end',5)).ok,false);
  }
 
-});
+}));

@@ -1,11 +1,10 @@
 // Optional integration test. Fetches individual guitar samples, never uses a physical mic.
 const {chromium}=require('playwright-core');
-const {spawn}=require('node:child_process');
+const withTestHost=require('./test-host.cjs');
 const {resolve,join}=require('node:path');
 const {tmpdir}=require('node:os');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const root=resolve(__dirname,'..'),base='http://127.0.0.1:49765';
 const cache=process.argv[2]?resolve(process.argv[2]):fs.mkdtempSync(join(tmpdir(),'crest-audio-'));
 const sr=48000;
 const vocabulary={
@@ -124,7 +123,7 @@ async function prepare(){
   }
   return fixtures;
 }
-async function play(game,{file,deal}){
+async function play(base,game,{file,deal}){
   const b=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-audio-capture='+file+'%noloop']});
   try{
     const page=await b.newPage();page.setDefaultTimeout(5000);
@@ -189,9 +188,7 @@ async function play(game,{file,deal}){
 }
 (async()=>{
   const file=await prepare();
-  const host=spawn('dotnet',[process.env.CREST_DLL||join(root,'out','CrestGuitarController.dll'),'--test-host'],{stdio:['ignore','pipe','inherit']});
-  try{
-    await new Promise((done,fail)=>{host.stdout.on('data',d=>{if(String(d).includes(base))done()});host.on('exit',()=>fail(Error('Host exited')))});
+  await withTestHost(async base=>{
     const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-audio-capture='+file.shaman+'%noloop']});
     try{
       const page=await browser.newPage(),sent=[],errors=[];
@@ -206,6 +203,6 @@ async function play(game,{file,deal}){
       assert.deepEqual(sent,[['shock',true],['target',true],['heal',true],['shield',true]]);
       assert.deepEqual(errors,[]);console.log('Shaman recorded guitar → Chrome audio worklet → fee[dB]ack → mock VIIPER passed.');
     }finally{await browser.close();}
-    for(const g of ['spire','train'])await play(g,file[g]);
-  }finally{host.kill()}
+    for(const g of ['spire','train'])await play(base,g,file[g]);
+  });
 })().catch(e=>{console.error(e);process.exitCode=1});

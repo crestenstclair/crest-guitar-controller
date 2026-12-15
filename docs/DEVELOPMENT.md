@@ -21,13 +21,13 @@ Use PowerShell at the source root on Windows x64 with the [.NET 10 SDK](https://
 .\scripts\verify.ps1
 ```
 
-This publishes to `out/`, checks the input rules and native structure layout, renders the overlay offscreen, and runs every `tests/*.test.mjs` file. The isolated `--test-host` on port 49765 uses simulated output and no game bridges. The [Windows workflow](../.github/workflows/windows.yml) runs these checks on pushes and pull requests. Proprietary game assemblies stay on your machine.
+This publishes to `out/`, checks the input rules and native structure layout, renders the overlay offscreen, and runs every `tests/*.test.mjs` file. Automated checks use `--test-host --dynamic-port` for simulated output on a free loopback port with no game bridges. The [Windows workflow](../.github/workflows/windows.yml) runs these checks on pushes and pull requests. Proprietary game assemblies stay on your machine.
 
 For the audio-free piano tests alone, run `node --test tests/piano.test.mjs` on any platform.
 
 ### Optional browser checks
 
-After verification, use installed Chrome and `playwright-core`. These checks use generated audio and an isolated host. Run them one at a time because each uses port 49765.
+After verification, use installed Chrome and `playwright-core`. These checks use generated audio and an isolated host.
 
 ```powershell
 npm install --no-save --package-lock=false playwright-core@1.65.1

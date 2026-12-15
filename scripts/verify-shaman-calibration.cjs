@@ -1,17 +1,15 @@
 // Exercise the real browser capture path with a generated stereo WAV and an isolated test host.
 const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process');
-const {once}=require('node:events');
+const withTestHost=require('./test-host.cjs');
 const fs=require('node:fs');
 const {tmpdir}=require('node:os');
-const {join,resolve}=require('node:path');
-const {setTimeout:delay}=require('node:timers/promises');
+const {join}=require('node:path');
 
-async function main(){
+async function main(base){
   const {example,shamanProfile}=await import('../web/shaman-music.mjs');
   const {labeledWav,readTake}=await import('../web/calibration-audio.mjs');
-  const base='http://127.0.0.1:49765',rate=48000,dir=fs.mkdtempSync(join(tmpdir(),'crest-shaman-browser-'));
+  const rate=48000,dir=fs.mkdtempSync(join(tmpdir(),'crest-shaman-browser-'));
   const file=join(dir,'input.wav'),profile=shamanProfile(),audio=new Float32Array(rate*18);
   for(let i=0;i<5;i++){
     // Third performance deliberately plays Healing Wave during the Earth Shock session.
@@ -23,13 +21,9 @@ async function main(){
   stereo.writeUInt32LE(rate*4,28);stereo.writeUInt16LE(4,32);stereo.writeUInt32LE(audio.length*4,40);
   for(let i=0;i<audio.length;i++)stereo.writeInt16LE(mono.readInt16LE(44+i*2),46+i*4);
   fs.writeFileSync(file,stereo);
-  const host=spawn('dotnet',[resolve(process.env.CREST_DLL||'out/CrestGuitarController.dll'),'--test-host','--no-browser'],{stdio:['ignore','pipe','pipe']});
-  const closed=once(host,'exit');let output='';host.stdout.on('data',b=>output+=b);host.stderr.on('data',b=>output+=b);
-  let browser,token;
+  let browser;
   try{
-    for(let i=0;i<120&&!output.includes('Crest Guitar Controller  |');i++){if(host.exitCode!==null)break;await delay(50);}
-    assert.match(output,/Crest Guitar Controller  \|/);
-    token=(await (await fetch(base+'/config')).json()).token;
+    const {token}=await (await fetch(base+'/config')).json();
     browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--use-fake-ui-for-media-stream',
       '--use-fake-device-for-media-stream','--use-file-for-fake-audio-capture='+file+'%noloop']});
     const page=await browser.newPage();
@@ -92,11 +86,7 @@ async function main(){
     console.log('Eight moves, click-only capture, five right-channel WAVs, labeled mismatch, resume, playback, cancel, retake, replay and write guards passed.');
   }finally{
     await browser?.close();
-    if(host.exitCode===null){
-      if(token)await fetch(base+'/quit',{method:'POST',headers:{Origin:base,'X-Crest':token}}).catch(()=>host.kill());else host.kill();
-      await closed;
-    }
     fs.unlinkSync(file);fs.rmdirSync(dir);
   }
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+withTestHost(main).catch(e=>{console.error(e);process.exitCode=1;});
