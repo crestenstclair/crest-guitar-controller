@@ -40,9 +40,8 @@ for name in ['.gitattributes', 'SETUP.md', '.github/workflows/windows.yml',
              'docs/PLAYING.md', 'docs/PIANO.md', 'docs/DEVELOPMENT.md', 'docs/SHAMAN.md',
              'docs/rehearsal.png', 'docs/piano.png', 'mod/spire/CrestSpire.json']:
     add(root/name, 'source/'+name)
-if (root/'LICENSE').is_file():
-    add(root/'LICENSE', 'LICENSE')
-    add(root/'LICENSE', 'source/LICENSE')
+add(root/'LICENSE', 'LICENSE')
+add(root/'LICENSE', 'source/LICENSE')
 for file in web_files:
     add(file, 'source/web/'+file.name)
 for pattern in ['scripts/*.ps1', 'scripts/*.py', 'scripts/*.cjs', 'scripts/*.mjs',

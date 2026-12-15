@@ -64,4 +64,4 @@ From the source folder, run `node scripts/piano.mjs` with Node 22 or 24 and open
 
 The browser processes audio locally. It stores preferences and practice stats in your browser. The optional Shaman calibration tool saves labeled WAVs on your PC. See [local data and dependencies](docs/DEVELOPMENT.md#local-data-and-dependencies) for paths and credits.
 
-Crest is an independent project. Game files, loaders, drivers and personal recordings are excluded from the repo. The note detector includes [MIT-licensed fee[dB]ack code](web/feedback-core.mjs).
+Crest is an independent project released under the [MIT License](LICENSE). Game files, loaders, drivers and personal recordings are excluded from the repo. The note detector retains the [fee[dB]ack contributors’ MIT notice](web/feedback-core.mjs).
