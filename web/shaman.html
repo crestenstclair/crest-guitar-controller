@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaman · Crest Guitar Controller</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shaman.css"><link rel="icon" href="mark.svg">
+</head>
+<body>
+<header><div class="brand"><img src="mark.svg" width="35" height="35" alt="">Crest <i>Guitar Controller</i></div>
+<div class="status"><a href="/">Deckbuilders</a><a href="shaman-calibration.html">Calibrate expressions</a><button id="mini">Mini view ↗</button></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">WORLD OF WARCRAFT FOREVER</p><h1>Enhancement Shaman</h1></div><span id="padState" role="status">Rehearsal</span></section>
+<div class="layout"><div class="desk">
+<section class="hero" id="live"><div class="row"><span class="eyebrow" id="activeLayer"></span><span id="beat">Click off</span></div>
+<div class="guide-display"><div class="guide-copy"><h2 id="heard">Ready to play</h2><p id="feedback">Select a move below to practice its shape.</p><div id="currentGuide"></div></div><div id="currentBox"></div></div></section>
+<section class="panel"><div class="heading"><h3>Gesture guide</h3><div class="tools"><button id="travel">Travel</button><button id="combat">Combat</button></div></div>
+<p class="diagram-key">Low E on the left · × skip · ○ open · ● fret. Numbers inside circles show picking order.</p><div id="gestures" class="gesture-grid"></div>
+<button id="example">Test selected gesture without guitar</button><p class="detail" id="exampleHelp">Runs a silent guitar sample through the recognizer in rehearsal.</p></section>
+<section class="panel"><h3>Input history</h3><ol id="history" aria-live="polite"></ol></section>
+</div><aside><section class="panel"><h3>Guitar input</h3>
+<label>Recording source<select id="device"><option value="">System default</option></select></label>
+<label>Channel<select id="channel"><option value="0">Left / mono</option><option value="1">Right · FLOW 8 jack 6R</option></select></label>
+<div class="meter"><div id="fill"></div></div><div class="detail" id="level">Waiting for input</div>
+<label>Input gate (peak dBFS)<input id="gate" type="number" min="-72" max="-20" value="-42"></label>
+<div class="tools actions"><button id="listen">Start listening</button><button id="arm" disabled>Enable VIIPER</button></div>
+<p id="connection" role="status">Checking VIIPER…</p></section>
+<section class="panel"><h3>Session scale</h3><div class="pair"><label>Tonic<select id="key"></select></label><label>Mode<select id="mode"></select></label></div>
+<label>Tempo (BPM)<input id="bpm" type="number" min="40" max="200" value="90"></label><label class="inline"><input id="click" type="checkbox">Audible metronome</label>
+<p class="detail">Pick arpeggios as three distinct attacks. Timing feedback follows your tempo.</p></section>
+<section class="panel"><details><summary>Set up the WoW bindings</summary>
+<p>Start listening, enable VIIPER, then open Gameplay → Gamepad in WoW. Assign these controls on your Shaman.</p>
+<ul><li>Left stick click — Auto Run</li><li>Right bumper — target nearest enemy</li><li>X — Earth Shock</li><li>Y — Healing Wave on yourself. A self-cast macro can use <code>/cast [@player] Healing Wave</code>.</li><li>B — Lightning Shield</li></ul>
+<p>The right stick uses your camera settings. Pick repeated low tonics for short steps. Auto Run continues until you toggle it or stop it in WoW.</p>
+</details></section>
+</aside></div></main>
+<script type="module" src="shaman.mjs"></script></body></html>

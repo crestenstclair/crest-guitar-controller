@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaman calibration · Crest Guitar Controller</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shaman.css"><link rel="stylesheet" href="calibration.css">
+</head><body>
+<header><div class="brand"><img src="mark.svg" alt="" width="35" height="35">Crest <i>Guitar Controller</i></div><a href="shaman.html">Back to Shaman</a></header>
+<main><section class="intro"><div><p class="eyebrow" id="scale">ENHANCEMENT SHAMAN</p><h1>Expression calibration</h1></div><span id="total"></span></section>
+<div class="cal-layout"><aside class="panel" aria-label="Expression menu"><h3>Expressions</h3><div id="moves"></div></aside>
+<div class="cal-desk"><section class="hero"><div class="guide-display"><div><p class="eyebrow" id="layer"></p><h2 id="action">Loading…</h2><p id="gesture"></p><p id="tab"></p></div><div id="box"></div></div>
+<p id="instruction">Click Record when you’re ready. Keep the strings muted until the play prompt. Play the whole expression, then mute for two seconds. Follow the prompt for each of the five takes.</p>
+<div class="record-row"><button class="primary" id="record" disabled>Record</button><button id="stop" hidden>Stop recording</button><strong role="status" id="cue">Mic off</strong></div>
+<div class="meter"><div id="fill"></div></div><div class="detail" id="level"></div></section>
+<section class="panel"><div class="heading"><h3>Recorded takes</h3><span id="count"></span></div><ol id="takes"></ol><audio id="player" controls hidden></audio></section>
+<section class="panel"><h3>Input and recognition</h3><div class="inputs"><label>Recording source<select id="device"><option value="">Auto · prefer FLOW 8 Line 5/6</option></select></label><label>Channel<select id="channel"><option value="1">Right · FLOW 8 jack 6R</option><option value="0">Left / mono</option></select></label></div>
+<p id="storage"></p><div class="record-row"><button id="check" disabled>Check input gate against takes</button><button id="apply" hidden></button></div><p id="report" role="status"></p></section>
+</div></div></main><script type="module" src="shaman-calibration.mjs"></script></body></html>

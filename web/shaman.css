@@ -1,0 +1,43 @@
+a{color:var(--mint)}
+.desk,.desk>.panel{min-width:0}
+.desk>.panel,.hero+.panel{margin-top:16px}
+.tools{display:flex;gap:7px;flex-wrap:wrap}
+.actions{margin-top:16px}
+.detail,#connection,details p{font-size:13px;color:var(--sub);margin:10px 0}
+#padState{color:var(--mint)}
+button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.guide-display{display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,18vw,174px);gap:16px;align-items:center;margin-top:12px}
+#currentGuide{border-top:1px solid #45584a;margin-top:14px;padding-top:10px;line-height:1.55}
+#currentGuide>div{color:var(--sub);font-size:14px}
+#currentBox{border-radius:9px;background:#16241d;padding:8px}
+.chord-box{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.chord-box text{font-family:Consolas,monospace;dominant-baseline:central;text-anchor:middle}
+.chord-box .fret-wire,.chord-box .guitar-string{stroke:#83948c;stroke-width:.95}
+.chord-box .nut{stroke:#e2e9e4;stroke-width:3.2}
+.chord-box .fret-number{font-size:10px;fill:#afbdb4;text-anchor:end}
+.chord-box .string-name{font-size:11px;fill:#d3ded7}
+.chord-box .muted{fill:none;stroke:#a7b7ac;stroke-width:1.6;stroke-linecap:round}
+.chord-box .pressed{fill:var(--mint);stroke:#16241d;stroke-width:.7}
+.chord-box .open{fill:#16241d;stroke:var(--mint);stroke-width:1.6}
+.chord-box .pick-order{font-size:10px;font-weight:700;fill:#142418}
+.chord-box .open-order{fill:var(--mint)}
+.chord-box .next-pick{fill:none;stroke:var(--gold);stroke-width:1.6}
+.diagram-key{margin:10px 0;color:var(--sub);font-size:13px}
+.gesture-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:8px;margin:12px 0}
+.gesture{display:grid;grid-template-rows:auto minmax(2.8em,auto) 1fr auto;align-items:start;gap:3px;min-width:0;padding:11px;text-align:left}
+.gesture b{font-size:14px}
+.gesture span,.gesture small{color:var(--sub);font-size:12px;font-weight:400}
+.gesture .chord-box{width:min(100%,134px);align-self:center;justify-self:center;margin:5px 0}
+.gesture[aria-pressed=true]{background:#263a2c}
+#history{padding-left:20px;max-height:200px;overflow:auto;color:var(--sub);font-size:14px}
+#history:empty{display:none}
+#feedback{color:var(--sub)}
+.mini .hero{margin-bottom:8px}
+.mini .guide-display{grid-template-columns:minmax(0,1fr) min(30%,132px);gap:8px}
+.mini .gesture-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.mini .gesture{padding:8px}
+@media(max-width:650px){
+  header{padding:0 12px}.brand i{display:none}.intro{align-items:flex-start}.status{gap:7px}
+  .guide-display{grid-template-columns:minmax(0,1fr) min(38%,142px);gap:10px}
+  .gesture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

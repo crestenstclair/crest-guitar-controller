@@ -1,0 +1,11 @@
+{
+  "id": "CrestSpire",
+  "name": "Crest Guitar Controller",
+  "author": "Crest",
+  "description": "Guitar exercises, live hand and target labels, menu choices and separate play confirmation.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "dependencies": []
+}

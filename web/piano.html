@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano rehearsal · Crest</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<style>
+main { width:min(92%, 760px); margin:clamp(24px, 5vh, 70px) auto }
+.brand { justify-content:flex-start; margin-bottom:24px }
+.brand i { display:inline }
+.hero { padding:clamp(16px, 4vw, 32px) }
+#phase { margin:12px 0; line-height:1.15; font-size:clamp(28px, 5vw, 40px); color:var(--ink) }
+#notes { display:flex; gap:8px; margin:20px 0 12px }
+#notes span { padding:8px 18px; background:#10201a; border-radius:8px; border:1px solid transparent }
+#notes .done { color:#13251d; background:var(--mint) }
+#notes [aria-current] { color:var(--gold); border-color:currentColor }
+#message { color:var(--ink); min-height:1.5em }
+@media(max-width:460px) { #message { min-height:3em } }
+#keyboard { position:relative; display:flex; gap:3px; margin:24px 0 4px; height:clamp(150px, 30vw, 230px) }
+#keyboard button { flex:1; min-width:0; padding:0 0 14px; transition:none; background:#eef2ed; color:#192621;
+  display:flex; align-items:flex-end; justify-content:center; border:none; border-radius:4px 4px 9px 9px;
+  box-shadow:inset 0 -5px #0002; font-size:clamp(12px, 2vw, 16px) }
+#keyboard .black { position:absolute; width:8%; height:60%; transform:translateX(-50%);
+  color:#c6d1cc; background:#101414; font-size:clamp(10px, 1.6vw, 12px) }
+#keyboard button[aria-current] { background:var(--gold); color:#12251e }
+#keyboard button:active { background:var(--mint); color:#12251e; transform:translateY(2px) }
+#keyboard .black:active { transform:translate(-50%, 2px) }
+#keyboard button:focus-visible { outline:3px solid var(--mint); z-index:1 }
+.panel { margin-top:18px }
+.panel .row { flex-wrap:wrap }
+select { flex:1; min-width:140px }
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="mark.svg" width="34" height="34" alt="">Crest <i>Piano rehearsal</i></div>
+<section class="hero">
+  <div class="row"><span class="eyebrow">REHEARSAL ONLY</span><button id="reset">Reset</button></div>
+  <h1 id="phase">Select card 1</h1>
+  <div id="notes" aria-label="Phrase"></div>
+  <p id="message" role="status"></p>
+  <div id="keyboard" role="group" aria-label="Piano from C4 to C5"></div>
+</section>
+<section class="panel">
+  <div class="row">
+    <button id="connect">Connect MIDI</button>
+    <select hidden id="source" aria-label="MIDI input"></select>
+  </div>
+  <p id="info" role="status">Use the on-screen keys or connect a MIDI keyboard. Middle C is MIDI 60.</p>
+  <p>This silent example reads notes locally. It never accesses your microphone or sends game input.</p>
+</section>
+</main>
+<script type="module" src="piano-demo.mjs"></script>
+</body>
+</html>

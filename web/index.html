@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crest Guitar Controller</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<header><div class="brand"><img src="mark.svg" width="35" height="35" alt="">Crest <i>Guitar Controller</i></div>
+<div class="status"><a href="shaman.html" style="color:var(--mint)">WoW Shaman</a><span id="status">Rehearsal</span><button id="pin">Mini view ↗</button><button id="helpBtn">How to play</button></div></header>
+<main>
+<section class="intro"><nav id="games" aria-label="Game profile"></nav><div class="host"><span id="target">Waiting for game</span><span id="track">Overlay off</span></div></section>
+<div id="receipt" role="status" hidden></div>
+<section id="battle" hidden><b id="phase"></b><div id="battleHint"></div></section>
+<div class="layout">
+<div class="desk">
+<section class="panel lessonSettings">
+<div class="heading"><h3>Exercises</h3><span class="tiny" id="keyBadge"></span><button id="shuffle">New prompts</button></div>
+<div id="exerciseChoice">
+<label>Exercise<select id="exercisePicker"></select></label>
+<label>Assistance<select id="assistance"><option value="guided">Guided</option><option value="assisted">Assisted</option><option value="independent">Independent</option><option value="recall">Recall</option></select></label>
+</div>
+<div class="lessonFields">
+<div id="drillOptions"></div>
+<label id="notesWrap">Note choices<select id="noteSet"><option value="natural">Natural notes</option><option value="all">Include sharps and flats</option></select></label>
+<label id="scaleWrap">One-octave scale<select id="scaleMode"></select></label>
+<label id="inversionWrap">Inversion<select id="inversion"><option value="any">Random inversion</option><option value="0">Root position</option><option value="1">First inversion</option><option value="2">Second inversion</option></select></label>
+<label id="modeWrap">Exercise<select id="mode"></select></label>
+<label id="rootWrap">Key<select id="key"></select></label>
+<label id="harmonyWrap">Triad scale<select id="harmony"></select></label>
+<label id="runWrap">Run mode<select id="runMode"></select></label>
+<label id="rangeWrap">Range<select id="runRange"><option value="octaves">Two octaves · 5 strings</option><option value="full">Full shape · 6 strings</option></select></label>
+</div>
+<p id="lessonHelp"></p><p id="cueHelp" hidden></p>
+</section>
+<section class="hero" id="hero">
+<div class="row"><span class="eyebrow" id="current">CARD 1</span><span id="transport">Ready</span></div>
+<div class="heroMain"><div><h2 id="prompt"></h2><div id="specific"></div></div><div class="heroActions"><button id="hint" hidden>Show hint</button><button id="demo">▷ &nbsp; Play example</button></div></div>
+<div id="steps" aria-label="Exercise progress"></div>
+<img id="fretGuide" alt="Fretboard guide" hidden>
+<div id="beatLights"></div>
+<div class="row readout"><span id="timing">Select a card to see its phrase.</span><span id="next"></span></div>
+</section>
+<section id="virtual" class="panel" hidden>
+<div class="heading"><h3>Virtual guitar</h3><div class="tools"><label class="inline"><input type="checkbox" id="soundOn"> Sound</label><button id="answer">Play answer</button><button id="later">Play in 5s</button></div></div>
+<p id="virtualHelp">Click a fret on the highlighted string. Keys 0–9 play frets on that string. Tests use no microphone and send no game input.</p>
+<div class="neckScroll"><div id="neck"></div></div>
+<div class="row"><span id="virtualResult" role="status">Choose a fret to begin.</span><button id="retry">Retry</button></div>
+</section>
+<section class="bindings">
+<div class="heading"><h3 id="bankTitle">Hand</h3><span id="bankTip">Every phrase is active</span></div>
+<div id="rows"></div>
+</section>
+<section class="panel history"><div class="heading"><h3>Input history</h3><span class="tiny">LAST 160</span></div><div id="trace" aria-live="polite">Played notes and controller actions will appear here.</div></section>
+</div>
+<aside>
+<section class="panel inputPanel">
+<div class="heading"><h3>Guitar input</h3><span id="level">— dB</span></div>
+<button id="testInput">Test without guitar</button>
+<div class="meter"><div id="fill"></div></div>
+<div class="pair source"><label>Audio source<select id="device"><option value="">System default</option></select></label>
+<label>Channel<select id="channel"></select></label></div>
+<div class="row signal"><b id="heard">No signal yet</b><button id="calibrate">Set noise gate</button></div>
+<button id="start" class="primary">Start listening</button>
+<button id="arm" disabled>Enable game controls</button>
+<p id="notice" aria-live="polite">Game controls start off.</p>
+<label class="inline" id="pointerOption"><input type="checkbox" id="pointerEnabled"> Allow pointer grid · B2 C3 D3</label>
+<p id="pointerHelp" hidden>In the grid, card prompts pause. Play open B (B3) to return to cards.</p>
+<details><summary>Input calibration</summary>
+<div class="pair"><label>Gate · dB<input id="gate" type="number" min="-75" max="-12"></label>
+<label>Offset · ms<input id="offset" type="number" min="-300" max="300"></label>
+<label>Window · ±ms<input id="tolerance" type="number" min="10" max="200"></label></div>
+<p>Watch the peak meter while picking firmly. If it shows “Clipping”, lower the input level feeding the interface. Then mute the strings and select Set noise gate. Play open low E to check for E2.</p></details>
+</section>
+<section class="panel">
+<div class="heading"><h3>Hand overlay</h3><label class="inline"><input type="checkbox" id="overlay" checked> Show</label></div>
+<label>Position<select id="layout"><option value="auto">Detect cards in game</option><option value="fixed">Fixed positions</option></select></label>
+<div id="fixed" hidden><div class="pair">
+<label>Cards<input id="count" type="number" min="1" max="10" value="5"></label>
+<label>Width %<input id="spread" type="number" min="20" max="90" value="58"></label>
+<label>Center %<input id="center" type="number" min="25" max="75" value="50"></label>
+<label>From top %<input id="height" type="number" min="30" max="95" value="72"></label></div></div>
+<p id="overlayNote">While listening, scans the lower third of the focused game locally. Use borderless or windowed mode.</p>
+</section>
+<section class="panel">
+
+<div class="heading"><h3>Metronome</h3><label class="inline"><input id="click" type="checkbox"> Click</label></div>
+<div class="tempo"><button id="minus" aria-label="Five beats slower">−</button><label><input id="bpm" type="number" min="40" max="200" step="1" aria-label="Tempo"><span>BPM</span></label><button id="plus" aria-label="Five beats faster">+</button></div>
+<div class="pair"><label>Meter<select id="beats"><option value="2">2 / 4</option><option value="3">3 / 4</option><option value="4">4 / 4</option><option value="5">5 / 4</option><option value="7">7 / 4</option></select></label>
+<label>Subdivision<select id="sub"><option value="1">Quarter</option><option value="2">Eighth</option><option value="3">Triplet</option><option value="4">16th</option></select></label></div>
+<label class="inline strict"><input id="strict" type="checkbox"> Require accurate rhythm to act</label>
+<label>Click volume<input id="volume" type="range" min="0" max=".6" step=".01"></label>
+</section>
+<section class="panel stats"><div class="heading"><h3>Practice log</h3><button id="clear">Reset</button></div>
+<div class="metrics"><div><b id="phrases">0</b>phrases</div><div><b id="clean">—</b>in time</div><div><b id="mean">—</b>mean |ms|</div></div>
+<p id="last">No live phrases yet.</p></section>
+</aside>
+</div>
+<footer><span>Local session · F8 disarms output</span><button id="quit">Quit controller</button></footer>
+</main>
+<dialog id="help"><form method="dialog"><div class="heading"><h3>Play a run</h3><button>Close</button></div>
+<ol><li>Choose a game and select Test without guitar. Click the requested fret, or use Play answer to test the phrase. The virtual guitar starts muted. Sound is optional. Play in 5s gives you time to switch to the game and watch the overlay. Tests never send keys or change practice stats.</li>
+<li>Choose an exercise. Each correct answer replaces just that prompt with another from the same exercise. Scales go up one octave. Three Notes per String climbs through the root at notes 1, 8 and 15. Two octaves ends there. Full shape continues to note 18 on high E. Each number under a note is its fret. During a self-paced scale, red marks the note to try again. The earlier notes stay green. Triad numbers are scale degrees. An inversion changes which chord tone you pick first. With a real guitar, the microphone can check the exact pitch but cannot distinguish two strings producing it.</li>
+<li>Guided shows notes and positions. Assisted gives the notes and start. Independent gives the instruction and starting location. Recall hides the fingering. Show hint reveals the selected answer. In fret labels, E means low E and e means high E.</li>
+<li>When several cards can have the same phrase, practice the selected card directly. With game controls enabled, pick the high E fret shown for the slot before starting its phrase. This cue does not count toward timing. After a miss, pick the slot again.</li>
+<li>Use a clean instrument input and headphones. Choose your interface and channel. Start listening, mute the strings and set the noise gate. Check the note readout with open strings.</li>
+<li>In Slay the Spire 2, enable the CrestSpire mod and select Slay the Spire 2 in Crest. Watch for the green Crest header in the game. The labels also work in fullscreen.</li>
+<li>Both game mods report the hand, combat phase and legal targets. Enable game controls and finish the exercise over a card to select it. Take as long as you need to aim. Mute between picks.</li>
+<li>In supported menus, pick the high E fret printed beside a button to highlight it. Pick open high E twice to activate it, or play open B to cancel. If no button labels appear, use the navigation guide.</li>
+<li>For floor up, pick low E fret 2 then D fret 4 (F♯2 → F♯3). Reverse the octave for floor down. This works before and after selecting a card. Menu up and down use the same shape one fret lower (F2 and F3).</li>
+<li>End Turn draws a scale, picked CAGED chord, CAGED minor pentatonic, or two-string spider. The fretboard shows the whole exercise. Pick open low E as the cue, then pick dots 1, 2, 3 and onward. For a scale, the starting tonic sets the octave. The last correct note ends the turn. Open low E retries after a miss.</li>
+<li>While aiming, pick low E twice to move left or open A once to move right. Open B cancels. Pick open high E twice within 1.6 seconds to play. A single low or high E never submits.</li>
+<li>For unnumbered Monster Train menus use G2 F2 and G2 G♯2 to move left and right, G2 B2 D3 to confirm or G2 B♭2 D3 to cancel. In Slay the Spire 2, map nodes and menu choices have numbered prompts. Choose an available node, then confirm.</li>
+<li>Enable game controls once. Switching windows pauses game input. It resumes when you return to the game. Hold F8 to turn controls off.</li>
+<li>Play G2 A2 G2 to cycle the overlay’s command list. In Monster Train 2, check Allow pointer grid before listening if you want mouse controls. Play B2 C3 D3 to open the grid. Play a cell’s note to zoom there. Repeat for precision. G3 clicks and exits, A3 backs up, open B (B3) exits, C4 right-clicks, D4 and E4 scroll. The pointer can click only inside the focused game.</li></ol></form></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>
